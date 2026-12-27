@@ -1,0 +1,13 @@
+Build "Forge" in Google AI Studio using the exported Stitch bundle and DESIGN.md tokens (#151314 surface, #100E0F lowest, #211F20 container, #5B4041 outline-variant, #FFB2B7 primary, #FFC640 secondary, #64DCA0 tertiary, #FFB4AB error; Schibsted Grotesk, Lato, Spline Sans Mono).
+Main website structure & routing:
+1. Chat-First Entry (/): Centered chat composer, 3 offline portfolio presets (Motion Dev, Security & Systems, SEO & Growth), expandable Thinking trace, and Execution Blueprint with inline Edit Plan + "Approve & Open IDE" transition.
+2. Workspace (/workspace): 3-pane layout + collapsible bottom drawer:
+   - Left: Full-height Chat & Plan drawer, Back to Chat, List/Kanban board, 429 cooldown indicator.
+   - Center: Multi-language file tree, editor, Diff view (Accept/Reject), Download ZIP.
+   - Right: Preview (sandboxed iframe), Playground (rule/template stream tester), Datasets, Connectors (masked + Add/Rotate Secret), Database (tables/SQL), QA (400/404/429/500 checks).
+   - Bottom: Console, Network/JSON, Server/Run, Terminal.
+3. Mobile (390px): Compact DB/QA badges, cooldown banner, and 4-tab bottom navigation with zero horizontal overflow.
+Engine & reliability rules:
+- Use a native/offline Forge Engine v1 planner & templates (no external Gemini/OpenAI/HF API calls required).
+- Node/Express server.ts must return JSON-only for ALL /api/* errors (400, 404, 429, 500)—never index.html.
+- Mask secrets server-side; client calls must use fetchJsonSafe (check content-type before response.json(), show status + first 200 chars on non-JSON) and exponential backoff on 429. You can hotlink images from the html

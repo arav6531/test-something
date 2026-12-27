@@ -1,0 +1,6 @@
+{
+  "name": "Forge",
+  "description": "Offline-first AI planning, multi-language code IDE, live sandboxed preview, datasets, masked connectors, database runner, and API QA workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

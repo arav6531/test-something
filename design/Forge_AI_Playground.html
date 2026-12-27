@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge — AI Playground</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2886167d69842a74===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB2B7',
+        'on-primary': '#67001B',
+        'primary-container': '#FF516A',
+        'on-primary-container': '#45000F',
+        'secondary': '#FFC640',
+        'on-secondary': '#402D00',
+        'secondary-container': '#E3AA00',
+        'on-secondary-container': '#5A4100',
+        'tertiary': '#64DCA0',
+        'on-tertiary': '#003822',
+        'tertiary-container': '#1FA46D',
+        'on-tertiary-container': '#002414',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151314',
+        'on-background': '#E7E1E2',
+        'surface': '#151314',
+        'surface-dim': '#151314',
+        'surface-bright': '#3B3839',
+        'surface-container-lowest': '#100E0F',
+        'surface-container-low': '#1D1B1C',
+        'surface-container': '#211F20',
+        'surface-container-high': '#2C292A',
+        'surface-container-highest': '#373435',
+        'on-surface': '#E7E1E2',
+        'surface-variant': '#5B4041',
+        'on-surface-variant': '#E3BDBF',
+        'outline': '#AA888A',
+        'outline-variant': '#5B4041',
+        'inverse-surface': '#E7E1E2',
+        'inverse-on-surface': '#333031',
+        'inverse-primary': '#BC0B3B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'pane-pad': '12px',
+        'header-h': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'code-md': ['12px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Top Workspace Header (Shell Parity with Forge Workspace) -->
+    <header class="min-h-[44px] px-gutter-md py-gutter-xs bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Forge</span>
+        </div>
+
+        <span class="text-outline-variant" aria-hidden="true">/</span>
+
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="font-code text-code-sm text-on-surface" data-design-text-token="code-sm">AI Playground</span>
+          <span class="text-outline-variant" aria-hidden="true">·</span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Standalone</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Stream Ready</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- 3-Column Playground Layout -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)_360px]">
+
+      <!-- 1. LEFT: Model Selector, System Prompt & Sliders -->
+      <section aria-label="Model Configuration" class="flex flex-col bg-surface border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-md gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Configuration</h2>
+          <span class="font-code text-code-sm text-outline" data-design-text-token="code-sm">v1/stream</span>
+        </div>
+
+        <!-- Model Selector -->
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+          <label for="pg-model" class="font-label text-label-sm text-outline uppercase" data-design-text-token="label-sm">Engine</label>
+          <select id="pg-model" onchange="updateModelMeta(this.value)" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+            <option value="forge-engine-v1">Forge Engine v1 (Native · Offline)</option>
+            <option value="rule-planner">Rule Planner + Templates</option>
+          </select>
+          <div class="flex items-center justify-between font-code text-code-sm text-outline">
+            <span id="model-provider" data-design-text-token="code-sm">Engine: Forge Native (Offline)</span>
+            <span class="text-tertiary" data-design-text-token="code-sm">JSON-safe</span>
+          </div>
+        </div>
+
+        <!-- System Prompt Editor -->
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm flex-1">
+          <div class="flex items-center justify-between">
+            <label for="pg-system" class="font-label text-label-sm text-outline uppercase" data-design-text-token="label-sm">System Prompt</label>
+            <span id="sys-chars" class="font-code text-code-sm text-outline tabular-nums" data-design-text-token="code-sm">138 chars</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="applyPreset(&#39;planner&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">JSON Planner</span>
+            </button>
+            <button type="button" onclick="applyPreset(&#39;reviewer&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Code Reviewer</span>
+            </button>
+          </div>
+          <textarea id="pg-system" rows="6" oninput="document.getElementById(&#39;sys-chars&#39;).textContent = this.value.length + &#39; chars&#39;" class="flex-1 w-full p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0 resize-none">You are Forge Planner. Output strict JSON plans with file paths, diff counts, and masked server-side connector references. Never emit raw HTML error dumps.</textarea>
+        </div>
+
+        <!-- Temperature & Top-P Sliders -->
+        <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="slider-temp" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Temperature</label>
+              <span id="val-temp" class="font-code text-code-sm text-primary tabular-nums" data-design-text-token="code-sm">0.3</span>
+            </div>
+            <input id="slider-temp" type="range" min="0" max="1" step="0.05" value="0.3" oninput="document.getElementById(&#39;val-temp&#39;).textContent = Number(this.value).toFixed(2)" class="w-full accent-primary cursor-pointer">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="slider-topp" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Top-P</label>
+              <span id="val-topp" class="font-code text-code-sm text-secondary tabular-nums" data-design-text-token="code-sm">0.95</span>
+            </div>
+            <input id="slider-topp" type="range" min="0" max="1" step="0.05" value="0.95" oninput="document.getElementById(&#39;val-topp&#39;).textContent = Number(this.value).toFixed(2)" class="w-full accent-secondary cursor-pointer">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CENTER: Prompt Runner & Streaming Output Pane -->
+      <section aria-label="Streaming Output" class="flex flex-col bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant">
+        <!-- Runner Bar -->
+        <div class="p-gutter-md bg-surface-container-low border-b border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Streaming Output</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="clearStream()" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright font-label text-label-sm">
+                <span data-design-text-token="label-sm">Clear</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="runPlaygroundStream()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-sm">Run Stream</span>
+              </button>
+            </div>
+          </div>
+
+          <label for="pg-user-prompt" class="sr-only">User Test Prompt</label>
+          <input id="pg-user-prompt" type="text" value="Generate /api/plan response schema with 429 exponential backoff metadata." class="w-full px-gutter-sm py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+        </div>
+
+        <!-- Streamed Response Body -->
+        <div class="flex-1 p-gutter-md overflow-auto">
+          <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+              <span class="font-code text-code-sm text-tertiary" data-design-text-token="code-sm">forge-engine · application/json</span>
+              <span id="stream-state" class="font-code text-code-sm text-outline tabular-nums" data-design-text-token="code-sm">38 tokens · complete</span>
+            </div>
+            <pre id="stream-body" class="font-code text-code-md text-on-surface whitespace-pre-wrap break-words">{
+  &#34;status&#34;: &#34;ready&#34;,
+  &#34;route&#34;: &#34;/api/plan&#34;,
+  &#34;files&#34;: [
+    &#34;server/routes/plan.ts&#34;,
+    &#34;server/routes/build.ts&#34;,
+    &#34;lib/fetchJsonSafe.js&#34;
+  ],
+  &#34;retryPolicy&#34;: {
+    &#34;onStatus&#34;: 429,
+    &#34;strategy&#34;: &#34;exponential&#34;,
+    &#34;baseMs&#34;: 1000,
+    &#34;maxAttempts&#34;: 3
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RIGHT: JSON Latency Telemetry -->
+      <aside aria-label="JSON Latency Telemetry" class="flex flex-col bg-surface p-gutter-md gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Latency Telemetry</h2>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">200 OK</span>
+          </span>
+        </div>
+
+        <!-- 2x2 Key Telemetry Metrics -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">TTFT</span>
+            <span id="tel-ttft" class="font-code text-headline-md text-tertiary tabular-nums" data-design-text-token="headline-md">118ms</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Total Latency</span>
+            <span id="tel-total" class="font-code text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">412ms</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Throughput</span>
+            <span id="tel-tps" class="font-code text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">94.2/s</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Retries (429)</span>
+            <span id="tel-retries" class="font-code text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+        </div>
+
+        <!-- Raw JSON Telemetry Payload -->
+        <div class="p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-outline uppercase" data-design-text-token="label-sm">Telemetry JSON</span>
+          <pre id="tel-json" class="font-code text-code-sm text-on-surface-variant whitespace-pre-wrap break-words tabular-nums">{
+  &#34;requestId&#34;: &#34;req_9f2a4c&#34;,
+  &#34;model&#34;: &#34;forge-engine-v1&#34;,
+  &#34;contentType&#34;: &#34;application/json&#34;,
+  &#34;ttftMs&#34;: 118,
+  &#34;totalMs&#34;: 412,
+  &#34;promptTokens&#34;: 146,
+  &#34;completionTokens&#34;: 38,
+  &#34;backoffAttempts&#34;: 0
+}</pre>
+        </div>
+
+        <!-- Recent Runs -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-outline uppercase" data-design-text-token="label-sm">Recent Runs</span>
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+            <span class="font-code text-code-sm text-on-surface" data-design-text-token="code-sm">POST /api/plan</span>
+            <span class="font-code text-code-sm text-tertiary tabular-nums" data-design-text-token="code-sm">200 · 118ms</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+            <span class="font-code text-code-sm text-on-surface" data-design-text-token="code-sm">POST /api/build</span>
+            <span class="font-code text-code-sm text-secondary tabular-nums" data-design-text-token="code-sm">429 · Backoff x1</span>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script>
+    function updateModelMeta(val) {
+      const map = {
+        'forge-engine-v1': 'Engine: Forge Native (Offline)',
+        'rule-planner': 'Engine: Deterministic Rule Planner'
+      };
+      document.getElementById('model-provider').textContent = map[val] || 'Engine: Forge Native';
+    }
+
+    function applyPreset(kind) {
+      const box = document.getElementById('pg-system');
+      if (kind === 'planner') {
+        box.value = 'You are Forge Planner. Output strict JSON plans with file paths, diff counts, and masked server-side connector references. Never emit raw HTML error dumps.';
+      } else {
+        box.value = 'You are Forge Reviewer. Inspect fetchJsonSafe content-type guards, 429 exponential backoff, and JSON-only error middleware.';
+      }
+      document.getElementById('sys-chars').textContent = box.value.length + ' chars';
+    }
+
+    function clearStream() {
+      document.getElementById('stream-body').textContent = '// Cleared. Click Run Stream to test.';
+      document.getElementById('stream-state').textContent = '0 tokens · idle';
+    }
+
+    function runPlaygroundStream() {
+      const model = document.getElementById('pg-model').value;
+      const temp = document.getElementById('slider-temp').textContent || document.getElementById('val-temp').textContent;
+      const ttft = 95 + Math.floor(Math.random() * 45);
+      const total = ttft + 240 + Math.floor(Math.random() * 90);
+      document.getElementById('tel-ttft').textContent = ttft + 'ms';
+      document.getElementById('tel-total').textContent = total + 'ms';
+      document.getElementById('stream-state').textContent = '44 tokens · streamed';
+      document.getElementById('tel-json').textContent = JSON.stringify({
+        requestId: 'req_' + Math.random().toString(16).slice(2, 8),
+        model: model,
+        temperature: Number(temp),
+        contentType: 'application/json',
+        ttftMs: ttft,
+        totalMs: total,
+        promptTokens: 152,
+        completionTokens: 44,
+        backoffAttempts: 0
+      }, null, 2);
+    }
+  </script>
+
+
+</body></html>

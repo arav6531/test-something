@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Forge Stitch DESIGN.md Semantic Palette */
+  --color-primary: #FFB2B7;
+  --color-on-primary: #550016;
+  --color-primary-container: #FF516A;
+  --color-on-primary-container: #2B0007;
+
+  --color-secondary: #FFC640;
+  --color-on-secondary: #3E2E00;
+  --color-secondary-container: #5A4300;
+  --color-on-secondary-container: #FFE199;
+
+  --color-tertiary: #64DCA0;
+  --color-on-tertiary: #003821;
+  --color-tertiary-container: #005232;
+  --color-on-tertiary-container: #9AF5C4;
+
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+
+  --color-background: #151314;
+  --color-on-background: #EDE5E5;
+  --color-surface: #151314;
+  --color-surface-dim: #100E0F;
+  --color-surface-bright: #3B3738;
+  --color-surface-container-lowest: #100E0F;
+  --color-surface-container-low: #1B191A;
+  --color-surface-container: #211F20;
+  --color-surface-container-high: #2C292A;
+  --color-surface-container-highest: #373435;
+  --color-on-surface: #EDE5E5;
+  --color-surface-variant: #373435;
+  --color-on-surface-variant: #D6C2C2;
+  --color-outline: #A08C8C;
+  --color-outline-variant: #5B4041;
+  --color-inverse-surface: #EDE5E5;
+  --color-inverse-on-surface: #151314;
+  --color-inverse-primary: #FF516A;
+
+  --font-headline: "Schibsted Grotesk", sans-serif;
+  --font-title: "Schibsted Grotesk", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
+  --font-code: "Spline Sans Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-pane-pad: 12px;
+  --spacing-header-h: 44px;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 24px;
+  --text-title-md: 14px;
+  --text-title-md--line-height: 20px;
+  --text-title-sm: 13px;
+  --text-title-sm--line-height: 18px;
+  --text-body-md: 13px;
+  --text-body-md--line-height: 19px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 17px;
+  --text-label-lg: 12px;
+  --text-label-lg--line-height: 16px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-code-md: 12px;
+  --text-code-md--line-height: 19px;
+  --text-code-sm: 12px;
+  --text-code-sm--line-height: 16px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Custom sleek scrollbars matching Forge semantic dark charcoal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #100E0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #5B4041;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFB2B7;
+}
+
+html, body, #root {
+  min-height: 100%;
+  background-color: #151314;
+  color: #EDE5E5;
+  overflow-x: hidden;
+}
+
+select option {
+  background-color: #211F20;
+  color: #EDE5E5;
+}
+
+/* Premium restrained Forge motion (cubic-bezier(0.22, 1, 0.36, 1)) */
+@keyframes forgeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes forgeShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes forgeFoldOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.forge-enter {
+  animation: forgeEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.forge-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 178, 183, 0.04) 0%,
+    rgba(255, 178, 183, 0.16) 50%,
+    rgba(255, 178, 183, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: forgeShimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.forge-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.forge-details > summary::-webkit-details-marker {
+  display: none;
+}
+.forge-details > summary .forge-chevron {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.forge-details[open] > summary .forge-chevron {
+  transform: rotate(90deg);
+}
+.forge-details[open] > .forge-fold-body {
+  animation: forgeFoldOpen 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.forge-transition {
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-enter,
+  .forge-shimmer,
+  .forge-details[open] > .forge-fold-body {
+    animation: none !important;
+  }
+  .forge-transition,
+  .forge-details > summary .forge-chevron {
+    transition: none !important;
+  }
+}

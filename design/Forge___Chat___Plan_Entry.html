@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge — Chat &amp; Plan Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2886167d69842a74===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB2B7',
+        'on-primary': '#67001B',
+        'primary-container': '#FF516A',
+        'on-primary-container': '#45000F',
+        'secondary': '#FFC640',
+        'on-secondary': '#402D00',
+        'secondary-container': '#E3AA00',
+        'on-secondary-container': '#5A4100',
+        'tertiary': '#64DCA0',
+        'on-tertiary': '#003822',
+        'tertiary-container': '#1FA46D',
+        'on-tertiary-container': '#002414',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151314',
+        'on-background': '#E7E1E2',
+        'surface': '#151314',
+        'surface-dim': '#151314',
+        'surface-bright': '#3B3839',
+        'surface-container-lowest': '#100E0F',
+        'surface-container-low': '#1D1B1C',
+        'surface-container': '#211F20',
+        'surface-container-high': '#2C292A',
+        'surface-container-highest': '#373435',
+        'on-surface': '#E7E1E2',
+        'surface-variant': '#5B4041',
+        'on-surface-variant': '#E3BDBF',
+        'outline': '#AA888A',
+        'outline-variant': '#5B4041',
+        'inverse-surface': '#E7E1E2',
+        'inverse-on-surface': '#333031',
+        'inverse-primary': '#BC0B3B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'pane-pad': '12px',
+        'header-h': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'code-md': ['12px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Top Workspace Header (No IDE Open Yet) -->
+    <header class="min-h-[44px] px-gutter-md py-gutter-xs bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Forge</span>
+        </div>
+
+        <span class="text-outline-variant" aria-hidden="true">/</span>
+
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="font-code text-code-sm text-on-surface" data-design-text-token="code-sm">New Workspace</span>
+          <span class="text-outline-variant" aria-hidden="true">·</span>
+          <label for="entry-model" class="sr-only">Engine</label>
+          <select id="entry-model" class="bg-transparent border-0 p-0 pr-gutter-lg font-label text-label-sm text-primary focus:ring-0 cursor-pointer">
+            <option class="bg-surface-container text-on-surface">Forge Engine v1 (Native · Offline)</option>
+            <option class="bg-surface-container text-on-surface">Rule Planner + Templates</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-secondary" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">architecture</span>
+        <span>Plan Mode · IDE Closed</span>
+      </span>
+    </header>
+
+    <!-- Centered Conversational Stream -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Sample Portfolio Workspaces (Prominent Top Cards) -->
+      <section aria-label="Sample Portfolio Workspaces" class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sample Portfolio Workspaces</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Pick a ready-to-build portfolio preset to populate the Blueprint, or refine the prompt below.
+            </p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-code text-code-sm text-primary" data-design-text-token="code-sm">3 Offline Presets</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <button type="button" id="entry-preset-motion" onclick="selectPortfolioPreset(&#39;motion&#39;)" class="entry-preset-card text-left p-gutter-md rounded-md bg-surface-container border border-outline-variant hover:border-primary flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">animation</span>
+                </span>
+                <span class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-primary" data-design-text-token="code-sm">Frontend · Motion</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Motion Dev Portfolio</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Animated hero, project cards &amp; scroll reveals.</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span class="font-code text-code-sm text-outline" data-design-text-token="code-sm">index.html · motion.js</span>
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Load →</span>
+            </div>
+          </button>
+
+          <button type="button" id="entry-preset-security" onclick="selectPortfolioPreset(&#39;security&#39;)" class="entry-preset-card text-left p-gutter-md rounded-md bg-surface-container border border-outline-variant hover:border-secondary flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="w-8 h-8 rounded bg-surface-container-high text-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+                </span>
+                <span class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-secondary" data-design-text-token="code-sm">Systems · Security</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Security &amp; Systems</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Terminal bio, lab writeups &amp; architecture notes.</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span class="font-code text-code-sm text-outline" data-design-text-token="code-sm">lib.rs · schema.sql</span>
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Load →</span>
+            </div>
+          </button>
+
+          <button type="button" id="entry-preset-seo" onclick="selectPortfolioPreset(&#39;seo&#39;)" class="entry-preset-card text-left p-gutter-md rounded-md bg-surface-container border border-outline-variant hover:border-tertiary flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="w-8 h-8 rounded bg-surface-container-high text-tertiary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+                </span>
+                <span class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-tertiary" data-design-text-token="code-sm">Growth · SEO</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SEO &amp; Growth Studio</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Case study grid, audit checklist &amp; JSON-LD snippets.</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span class="font-code text-code-sm text-outline" data-design-text-token="code-sm">eval.py · JSON-LD</span>
+              <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Load →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Multi-Turn Chat History -->
+      <section aria-label="Conversation" class="flex flex-col gap-gutter-md">
+        <!-- User Bubble -->
+        <div class="self-end max-w-xl p-gutter-md rounded-md bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">You</span>
+            <span class="font-code text-code-sm text-outline tabular-nums" data-design-text-token="code-sm">22:20</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Build a resilient AI API gateway with /api/plan and /api/build, JSON-only error responses (400/404/429/500), fetchJsonSafe guards, and masked Postgres connectors.
+          </p>
+        </div>
+
+        <!-- Assistant Bubble + Expandable Thinking Trace -->
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Forge Engine</span>
+            <span class="font-code text-code-sm text-outline tabular-nums" data-design-text-token="code-sm">22:20</span>
+          </div>
+
+          <!-- Expandable Thinking Trace -->
+          <div class="rounded bg-surface-container-lowest border border-outline-variant">
+            <button type="button" onclick="toggleEntryThinking()" aria-expanded="true" id="entry-think-btn" class="w-full px-gutter-sm py-gutter-xs flex items-center justify-between text-outline hover:text-on-surface font-code text-code-sm">
+              <span class="inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-sm text-secondary" aria-hidden="true">psychology</span>
+                <span data-design-text-token="code-sm">Thinking · 1.6s · 4 steps</span>
+              </span>
+              <span id="entry-think-chev" class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_less</span>
+            </button>
+            <div id="entry-think-body" class="px-gutter-sm pb-gutter-sm pt-gutter-xs border-t border-outline-variant font-code text-code-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <p data-design-text-token="code-sm">1. Define JSON-only error envelope for 400, 404, 429, and 500 responses.</p>
+              <p data-design-text-token="code-sm">2. Add fetchJsonSafe content-type validation + exponential backoff (2^n * 1s).</p>
+              <p data-design-text-token="code-sm">3. Mask Postgres &amp; API credentials server-side before client hydration.</p>
+              <p data-design-text-token="code-sm">4. Prepare 3-table Postgres schema (builds, connectors, eval_runs).</p>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            I drafted the full blueprint below. Review the architecture, file plan, and database schema before opening the 3-pane IDE.
+          </p>
+        </div>
+      </section>
+
+      <!-- Structured Blueprint Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" data-original-icon="blueprint">circle</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Execution Blueprint</h2>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Ready for IDE</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <!-- Architecture -->
+          <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Architecture</span>
+            <p id="bp-arch" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Edge JSON error middleware, exponential 429 retry guard, and server-side connector redaction.
+            </p>
+          </div>
+
+          <!-- Design System -->
+          <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-secondary uppercase" data-design-text-token="label-sm">Design System</span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Dark charcoal surfaces, crimson/amber/emerald status roles, Schibsted Grotesk &amp; Spline Sans Mono.
+            </p>
+          </div>
+
+          <!-- File Plan -->
+          <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-tertiary uppercase" data-design-text-token="label-sm">File Plan (4)</span>
+            <ul id="bp-files" class="font-code text-code-sm text-on-surface flex flex-col gap-gutter-xs">
+              <li class="flex justify-between"><span data-design-text-token="code-sm">server/routes/plan.ts</span><span class="text-tertiary" data-design-text-token="code-sm">+64</span></li>
+              <li class="flex justify-between"><span data-design-text-token="code-sm">server/routes/build.ts</span><span class="text-tertiary" data-design-text-token="code-sm">+82</span></li>
+              <li class="flex justify-between"><span data-design-text-token="code-sm">lib/fetchJsonSafe.js</span><span class="text-secondary" data-design-text-token="code-sm">~38</span></li>
+              <li class="flex justify-between"><span data-design-text-token="code-sm">server/connectors.ts</span><span class="text-tertiary" data-design-text-token="code-sm">+41</span></li>
+            </ul>
+          </div>
+
+          <!-- DB Schema -->
+          <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-outline uppercase" data-design-text-token="label-sm">DB Schema</span>
+            <ul id="bp-db" class="font-code text-code-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+              <li data-design-text-token="code-sm">builds (id, status, latency_ms)</li>
+              <li data-design-text-token="code-sm">connectors (id, kind, masked_uri)</li>
+              <li data-design-text-token="code-sm">eval_runs (id, model, score)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Inline Edit Plan Drawer -->
+        <div id="blueprint-edit-panel" class="p-gutter-md rounded bg-surface-container-lowest border border-primary/60 flex flex-col gap-gutter-sm" hidden>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Edit Blueprint Inline</span>
+            <button type="button" onclick="saveInlinePlan()" class="px-gutter-sm py-gutter-xs rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Save Plan</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-files" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">File Paths</label>
+              <input id="edit-files" type="text" value="plan.ts, build.ts, fetchJsonSafe.js, connectors.ts" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-db" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">DB Columns</label>
+              <input id="edit-db" type="text" value="builds(id,status,latency_ms), connectors, eval_runs" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="edit-routes" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Route Scope</label>
+              <input id="edit-routes" type="text" value="/api/plan, /api/build, /api/connectors/test" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleEditPlan()" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright font-label text-label-lg">
+            <span data-design-text-token="label-lg">Edit Plan</span>
+          </button>
+          <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../forge-workspace/ForgeWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Approve &amp; Open IDE</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Centered Composer -->
+      <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+        <label for="entry-prompt" class="sr-only">Refine plan or ask Forge</label>
+        <textarea id="entry-prompt" rows="2" placeholder="Refine blueprint, add a route, or attach a dataset schema..." class="w-full bg-transparent border-0 p-gutter-xs font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0 resize-none"></textarea>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Attach file" class="p-gutter-xs rounded text-outline hover:text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span>
+            </button>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Deterministic Planner</span>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Send</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const PORTFOLIO_PRESETS = {
+      motion: {
+        prompt: 'Build Motion Dev Portfolio with animated hero, project cards, scroll reveals, index.html, styles.css, and motion.js.',
+        arch: 'Zero-dependency CSS keyframes + IntersectionObserver scroll reveals with reduced-motion fallback.',
+        files: [
+          ['web/index.html', '+94', 'text-tertiary'],
+          ['web/styles.css', '+128', 'text-tertiary'],
+          ['web/motion.js', '+46', 'text-tertiary'],
+          ['db/schema.sql', '+18', 'text-secondary']
+        ],
+        db: ['projects (id, slug, fps_target)', 'case_studies (id, title, media_url)'],
+        editFiles: 'index.html, styles.css, motion.js',
+        editDb: 'projects(id,slug,fps_target), case_studies',
+        editRoutes: '/, /work/:slug, /api/telemetry'
+      },
+      security: {
+        prompt: 'Build Security & Systems Engineer Portfolio with terminal bio, lab writeups, architecture notes, and schema.sql.',
+        arch: 'Static-first terminal bio, markdown CVE/lab writeups, and Postgres-backed lab artifact index.',
+        files: [
+          ['web/index.html', '+88', 'text-tertiary'],
+          ['crates/mask/lib.rs', '+52', 'text-tertiary'],
+          ['db/schema.sql', '+34', 'text-tertiary'],
+          ['cmd/proxy/main.go', '~29', 'text-secondary']
+        ],
+        db: ['lab_writeups (id, cve_ref, published_at)', 'systems_notes (id, diagram_uri, hash)'],
+        editFiles: 'index.html, lib.rs, schema.sql, main.go',
+        editDb: 'lab_writeups(id,cve_ref), systems_notes',
+        editRoutes: '/, /labs/:id, /advisories.json'
+      },
+      seo: {
+        prompt: 'Build SEO & Growth Studio Portfolio with case study grid, technical audit checklist, and JSON-LD snippets.',
+        arch: 'Semantic HTML5 case study grid, interactive Core Web Vitals checklist, and structured JSON-LD schema.',
+        files: [
+          ['web/index.html', '+112', 'text-tertiary'],
+          ['web/styles.css', '+74', 'text-tertiary'],
+          ['scripts/eval.py', '+41', 'text-tertiary'],
+          ['server/routes/plan.ts', '~22', 'text-secondary']
+        ],
+        db: ['case_studies (id, client, organic_lift)', 'audits (id, url, lcp_ms, jsonld_ok)'],
+        editFiles: 'index.html, styles.css, eval.py',
+        editDb: 'case_studies(id,client,organic_lift), audits',
+        editRoutes: '/, /case-studies, /sitemap.xml'
+      }
+    };
+
+    function toggleEntryThinking() {
+      const body = document.getElementById('entry-think-body');
+      const btn = document.getElementById('entry-think-btn');
+      const chev = document.getElementById('entry-think-chev');
+      const isHidden = body.hidden;
+      body.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      chev.textContent = isHidden ? 'expand_less' : 'expand_more';
+    }
+
+    function selectPortfolioPreset(key) {
+      const p = PORTFOLIO_PRESETS[key];
+      if (!p) return;
+      const box = document.getElementById('entry-prompt');
+      box.value = p.prompt;
+      document.getElementById('bp-arch').textContent = p.arch;
+      document.getElementById('bp-files').innerHTML = p.files.map(([f, d, cls]) =>
+        `<li class="flex justify-between"><span>${f}</span><span class="${cls}">${d}</span></li>`
+      ).join('');
+      document.getElementById('bp-db').innerHTML = p.db.map(row => `<li>${row}</li>`).join('');
+      document.getElementById('edit-files').value = p.editFiles;
+      document.getElementById('edit-db').value = p.editDb;
+      document.getElementById('edit-routes').value = p.editRoutes;
+      box.focus();
+    }
+
+    function toggleEditPlan() {
+      const panel = document.getElementById('blueprint-edit-panel');
+      panel.hidden = !panel.hidden;
+    }
+
+    function saveInlinePlan() {
+      document.getElementById('blueprint-edit-panel').hidden = true;
+    }
+  </script>
+
+
+</body></html>

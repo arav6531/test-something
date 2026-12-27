@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge — Datasets &amp; Connectors</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2886167d69842a74===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB2B7',
+        'on-primary': '#67001B',
+        'primary-container': '#FF516A',
+        'on-primary-container': '#45000F',
+        'secondary': '#FFC640',
+        'on-secondary': '#402D00',
+        'secondary-container': '#E3AA00',
+        'on-secondary-container': '#5A4100',
+        'tertiary': '#64DCA0',
+        'on-tertiary': '#003822',
+        'tertiary-container': '#1FA46D',
+        'on-tertiary-container': '#002414',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151314',
+        'on-background': '#E7E1E2',
+        'surface': '#151314',
+        'surface-dim': '#151314',
+        'surface-bright': '#3B3839',
+        'surface-container-lowest': '#100E0F',
+        'surface-container-low': '#1D1B1C',
+        'surface-container': '#211F20',
+        'surface-container-high': '#2C292A',
+        'surface-container-highest': '#373435',
+        'on-surface': '#E7E1E2',
+        'surface-variant': '#5B4041',
+        'on-surface-variant': '#E3BDBF',
+        'outline': '#AA888A',
+        'outline-variant': '#5B4041',
+        'inverse-surface': '#E7E1E2',
+        'inverse-on-surface': '#333031',
+        'inverse-primary': '#BC0B3B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'pane-pad': '12px',
+        'header-h': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'code-md': ['12px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Centered Modal Overlay -->
+  <div class="min-h-screen p-gutter-xl flex items-center justify-center bg-surface-container-lowest">
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-5xl rounded-lg bg-surface-container border border-outline-variant flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Datasets &amp; Connectors</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Upload CSV/JSONL datasets, inspect Hugging Face schemas, and test server-side masked connectors.
+          </p>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close modal" class="p-gutter-sm rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Modal 2-Column Body -->
+      <div class="p-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg bg-surface">
+
+        <!-- LEFT COLUMN: Datasets (Upload + Hugging Face Schema Inspector) -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Datasets</h2>
+            <span class="font-code text-code-sm text-secondary tabular-nums" data-design-text-token="code-sm">CSV · JSONL · HF</span>
+          </div>
+
+          <!-- CSV / JSONL Upload Dropzone -->
+          <div class="p-gutter-md rounded-md bg-surface-container-low border border-dashed border-outline flex flex-col items-center justify-center gap-gutter-sm text-center">
+            <span class="w-9 h-9 rounded bg-surface-container-high text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Drop CSV or JSONL dataset here</p>
+              <p class="font-code text-code-sm text-outline" data-design-text-token="code-sm">UTF-8 · Max 50 MB · Auto schema inference</p>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="simulateUpload()" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright font-label text-label-sm">
+              <span data-design-text-token="label-sm">Select File</span>
+            </button>
+            <p id="upload-status" class="font-code text-code-sm text-tertiary" data-design-text-token="code-sm" hidden>Loaded eval_samples.jsonl (1,240 rows)</p>
+          </div>
+
+          <!-- Hugging Face Schema Inspector -->
+          <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <label for="hf-uri" class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">Hugging Face Schema Inspector</label>
+              <span class="font-code text-code-sm text-primary tabular-nums" data-design-text-token="code-sm">18,500 rows</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <input id="hf-uri" type="text" value="hf://forge/codegen-v2" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="inspectSchema()" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Inspect</span>
+              </button>
+            </div>
+
+            <!-- Schema Columns -->
+            <div id="schema-list" class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs font-code text-code-sm">
+              <div class="flex items-center justify-between text-outline pb-gutter-xs border-b border-outline-variant">
+                <span data-design-text-token="code-sm">COLUMN</span>
+                <span data-design-text-token="code-sm">TYPE</span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface">
+                <span data-design-text-token="code-sm">prompt</span>
+                <span class="text-tertiary" data-design-text-token="code-sm">string</span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface">
+                <span data-design-text-token="code-sm">patch_diff</span>
+                <span class="text-tertiary" data-design-text-token="code-sm">text</span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface">
+                <span data-design-text-token="code-sm">lang</span>
+                <span class="text-secondary" data-design-text-token="code-sm">enum(ts,py,go,rs)</span>
+              </div>
+              <div class="flex items-center justify-between text-on-surface">
+                <span data-design-text-token="code-sm">latency_ms</span>
+                <span class="text-primary" data-design-text-token="code-sm">int64</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Masked Connectors -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Connectors (Masked)</h2>
+            <button type="button" onclick="toggleModalRotate()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-primary border border-outline-variant hover:border-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">key</span>
+              <span data-design-text-token="label-sm">Add / Rotate Secret</span>
+            </button>
+          </div>
+
+          <!-- Inline Secret Rotation Form -->
+          <div id="modal-rotate-form" class="p-gutter-md rounded-md bg-surface-container-lowest border border-primary/50 flex flex-col gap-gutter-sm" hidden>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-env-key" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Env Var Key</label>
+                <input id="modal-env-key" type="text" value="FORGE_SIGNING_KEY" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="modal-env-mask" class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Masked Preview</label>
+                <input id="modal-env-mask" type="text" readonly value="fg_live_••••••••9x2M" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant font-code text-code-sm text-outline focus:ring-0">
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="modal-rotate-status" class="font-code text-code-sm text-tertiary" data-design-text-token="code-sm">Raw token stays server-side</span>
+              <button type="button" onclick="saveModalSecret()" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Save &amp; Test</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- 1. Server Endpoint -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Forge Build Server</h3>
+                  <span id="status-server" class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">200 OK · 42ms</span>
+                </div>
+                <p class="font-code text-code-sm text-outline" data-design-text-token="code-sm">https://api.forge.internal/v1/*** · Bearer ••••3a91</p>
+              </div>
+              <button type="button" onclick="testConnector(&#39;status-server&#39;, &#39;200 OK · 38ms&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Test</span>
+              </button>
+            </article>
+
+            <!-- 2. Signing Key -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Forge Engine Vault</h3>
+                  <span id="status-api" class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Connected</span>
+                </div>
+                <p class="font-code text-code-sm text-outline" data-design-text-token="code-sm">KEY: fg_live_••••••••4k9Q (masked)</p>
+              </div>
+              <button type="button" onclick="testConnector(&#39;status-api&#39;, &#39;200 OK · 112ms&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Test</span>
+              </button>
+            </article>
+
+            <!-- 3. Postgres -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">PostgreSQL Replica</h3>
+                  <span id="status-pg" class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Connected</span>
+                </div>
+                <p class="font-code text-code-sm text-outline" data-design-text-token="code-sm">postgres://***@db.internal:5432/forge</p>
+              </div>
+              <button type="button" onclick="testConnector(&#39;status-pg&#39;, &#39;200 OK · 14ms&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Test</span>
+              </button>
+            </article>
+
+            <!-- 4. OAuth -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">GitHub OAuth App</h3>
+                  <span id="status-oauth" class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">Token Masked</span>
+                </div>
+                <p class="font-code text-code-sm text-outline" data-design-text-token="code-sm">gho_••••••••••••81cA · scope: repo</p>
+              </div>
+              <button type="button" onclick="testConnector(&#39;status-oauth&#39;, &#39;200 OK · Verified&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Test</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="px-gutter-lg py-gutter-md bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs text-outline">
+          <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">lock</span>
+          <span class="font-code text-code-sm" data-design-text-token="code-sm">Secrets masked server-side; client receives redacted masks only.</span>
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    function simulateUpload() {
+      const el = document.getElementById('upload-status');
+      el.hidden = false;
+    }
+
+    function inspectSchema() {
+      const uri = document.getElementById('hf-uri').value.trim();
+      if (!uri) return;
+      const list = document.getElementById('schema-list');
+      list.classList.add('border-primary');
+      setTimeout(() => list.classList.remove('border-primary'), 400);
+    }
+
+    function testConnector(id, resultText) {
+      const el = document.getElementById(id);
+      el.textContent = 'Testing...';
+      setTimeout(() => {
+        el.textContent = resultText;
+        el.classList.remove('text-secondary');
+        el.classList.add('text-tertiary');
+      }, 250);
+    }
+
+    function toggleModalRotate() {
+      const form = document.getElementById('modal-rotate-form');
+      form.hidden = !form.hidden;
+    }
+
+    function saveModalSecret() {
+      const key = document.getElementById('modal-env-key').value.trim() || 'FORGE_SIGNING_KEY';
+      document.getElementById('modal-rotate-status').textContent = `${key} rotated · 200 OK`;
+      testConnector('status-api', 'Rotated · 200 OK');
+    }
+  </script>
+
+
+</body></html>

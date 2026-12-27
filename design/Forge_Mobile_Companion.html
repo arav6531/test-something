@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge — Mobile Companion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2886167d69842a74===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB2B7',
+        'on-primary': '#67001B',
+        'primary-container': '#FF516A',
+        'on-primary-container': '#45000F',
+        'secondary': '#FFC640',
+        'on-secondary': '#402D00',
+        'secondary-container': '#E3AA00',
+        'on-secondary-container': '#5A4100',
+        'tertiary': '#64DCA0',
+        'on-tertiary': '#003822',
+        'tertiary-container': '#1FA46D',
+        'on-tertiary-container': '#002414',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#151314',
+        'on-background': '#E7E1E2',
+        'surface': '#151314',
+        'surface-dim': '#151314',
+        'surface-bright': '#3B3839',
+        'surface-container-lowest': '#100E0F',
+        'surface-container-low': '#1D1B1C',
+        'surface-container': '#211F20',
+        'surface-container-high': '#2C292A',
+        'surface-container-highest': '#373435',
+        'on-surface': '#E7E1E2',
+        'surface-variant': '#5B4041',
+        'on-surface-variant': '#E3BDBF',
+        'outline': '#AA888A',
+        'outline-variant': '#5B4041',
+        'inverse-surface': '#E7E1E2',
+        'inverse-on-surface': '#333031',
+        'inverse-primary': '#BC0B3B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'pane-pad': '12px',
+        'header-h': '44px',
+      },
+      fontFamily: {
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'code-md': ['12px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Compact Mobile Header -->
+    <header class="min-h-[44px] px-gutter-md py-gutter-xs bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Forge</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-code text-code-sm text-primary" data-design-text-token="code-sm">Forge v1</span>
+      </div>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+    </header>
+
+    <!-- Compact 429 Cooldown Banner -->
+    <div role="alert" class="mx-gutter-md mt-gutter-sm px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container border border-error flex items-center justify-between gap-gutter-xs">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">429 Cooldown · Backoff x2</span>
+      </div>
+      <span class="font-code text-code-sm tabular-nums" data-design-text-token="code-sm">Retry 4s</span>
+    </div>
+
+    <!-- Compact Database & QA Parity Strip -->
+    <div class="mx-gutter-md mt-gutter-xs flex items-center justify-between gap-gutter-xs">
+      <button type="button" onclick="switchMobileTab(&#39;logs&#39;)" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant flex items-center justify-between font-code text-code-sm text-on-surface">
+        <span class="inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-sm text-secondary" aria-hidden="true">database</span>
+          <span data-design-text-token="code-sm">DB</span>
+        </span>
+        <span class="text-tertiary tabular-nums" data-design-text-token="code-sm">3 tables</span>
+      </button>
+      <button type="button" onclick="switchMobileTab(&#39;preview&#39;)" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant flex items-center justify-between font-code text-code-sm text-on-surface">
+        <span class="inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-sm text-tertiary" aria-hidden="true">verified</span>
+          <span data-design-text-token="code-sm">QA</span>
+        </span>
+        <span class="text-tertiary tabular-nums" data-design-text-token="code-sm">5/5 PASS</span>
+      </button>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md overflow-y-auto">
+
+      <!-- TAB 1: Chat / Plan -->
+      <section id="mpanel-chat" aria-label="Chat and Plan" class="mobile-panel flex-1 flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <!-- User Prompt -->
+          <div class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">You</span>
+              <span class="font-code text-code-sm text-outline tabular-nums" data-design-text-token="code-sm">22:14</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+              Wire /api/plan and /api/build with JSON-only errors, fetchJsonSafe guards, and 429 backoff.
+            </p>
+          </div>
+
+          <!-- Compact Plan Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Plan · 4 Files</h2>
+              <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Ready</span>
+            </header>
+            <ul class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs font-code text-code-sm">
+              <li class="flex items-center justify-between">
+                <span data-design-text-token="code-sm">server/routes/plan.ts</span>
+                <span class="text-tertiary" data-design-text-token="code-sm">+64</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span data-design-text-token="code-sm">server/routes/build.ts</span>
+                <span class="text-tertiary" data-design-text-token="code-sm">+82</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span data-design-text-token="code-sm">lib/fetchJsonSafe.js</span>
+                <span class="text-secondary" data-design-text-token="code-sm">~38</span>
+              </li>
+            </ul>
+            <footer class="flex items-center gap-gutter-xs pt-gutter-xs">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Approve</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="switchMobileTab(&#39;code&#39;)" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Edit</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Build</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Mobile Composer -->
+        <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-sm">
+          <label for="m-prompt" class="sr-only">Prompt Forge</label>
+          <input id="m-prompt" type="text" placeholder="Ask Forge to plan or build..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Attach file" class="p-gutter-xs rounded text-outline hover:text-on-surface">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span>
+              </button>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Deterministic Planner</span>
+            </div>
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Send</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Code -->
+      <section id="mpanel-code" aria-label="Code Editor" class="mobile-panel flex-1 flex flex-col gap-gutter-sm" hidden>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label for="m-file-select" class="sr-only">Select file</label>
+          <select id="m-file-select" class="flex-1 rounded bg-surface-container border border-outline-variant px-gutter-sm py-gutter-xs font-code text-code-sm text-on-surface focus:border-primary focus:ring-0">
+            <option>server/routes/plan.ts</option>
+            <option>server/routes/build.ts</option>
+            <option>lib/fetchJsonSafe.js</option>
+            <option>Dockerfile</option>
+          </select>
+          <span class="font-code text-code-sm text-secondary" data-design-text-token="code-sm">Saved</span>
+        </div>
+        <div class="flex-1 p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface overflow-x-auto">
+          <pre class="whitespace-pre tabular-nums">1 export async function handlePlan(req) {
+2   const body = await req.json().catch(() =&gt; null);
+3   if (!body?.prompt) return jsonError(400);
+4   return Response.json({ ok: true });
+5 }</pre>
+        </div>
+      </section>
+
+      <!-- TAB 3: Preview -->
+      <section id="mpanel-preview" aria-label="Live Preview" class="mobile-panel flex-1 flex flex-col gap-gutter-sm" hidden>
+        <div class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+          <div class="px-gutter-sm py-gutter-xs bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+            <span class="font-code text-code-sm text-outline" data-design-text-token="code-sm">localhost:3000</span>
+            <span class="font-code text-code-sm text-tertiary tabular-nums" data-design-text-token="code-sm">200 OK</span>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm bg-surface">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Forge API Gateway</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">JSON-only error middleware active. Backoff ready.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Logs -->
+      <section id="mpanel-logs" aria-label="Logs and Server" class="mobile-panel flex-1 flex flex-col gap-gutter-sm" hidden>
+        <div class="p-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+          <p data-design-text-token="code-sm"><span class="text-tertiary">[fetchJsonSafe]</span> 200 OK · 118ms</p>
+          <p data-design-text-token="code-sm"><span class="text-secondary">[backoff]</span> 429 retry #1 in 2000ms</p>
+          <p data-design-text-token="code-sm"><span class="text-tertiary">[connectors]</span> 4 secrets masked</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav aria-label="Mobile workspace tabs" class="bg-surface-container-low border-t border-outline-variant grid grid-cols-4">
+      <button type="button" onclick="switchMobileTab(&#39;chat&#39;)" id="mtab-chat" aria-selected="true" class="mtab-btn py-gutter-sm flex flex-col items-center gap-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat/Plan</span>
+      </button>
+      <button type="button" onclick="switchMobileTab(&#39;code&#39;)" id="mtab-code" aria-selected="false" class="mtab-btn py-gutter-sm flex flex-col items-center gap-gutter-xs text-outline">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Code</span>
+      </button>
+      <button type="button" onclick="switchMobileTab(&#39;preview&#39;)" id="mtab-preview" aria-selected="false" class="mtab-btn py-gutter-sm flex flex-col items-center gap-gutter-xs text-outline">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">web</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Preview</span>
+      </button>
+      <button type="button" onclick="switchMobileTab(&#39;logs&#39;)" id="mtab-logs" aria-selected="false" class="mtab-btn py-gutter-sm flex flex-col items-center gap-gutter-xs text-outline">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchMobileTab(tab) {
+      document.querySelectorAll('.mobile-panel').forEach(p => p.hidden = true);
+      document.getElementById('mpanel-' + tab).hidden = false;
+      document.querySelectorAll('.mtab-btn').forEach(b => {
+        const active = b.id === 'mtab-' + tab;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('text-primary', active);
+        b.classList.toggle('text-outline', !active);
+      });
+    }
+  </script>
+
+
+</body></html>
